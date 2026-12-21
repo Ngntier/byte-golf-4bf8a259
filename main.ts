@@ -1,0 +1,1 @@
+({MAKEFUN_INPUT_DIR:i='/input',MAKEFUN_OUTPUT_DIR:o='/output'}=process.env),f=require('fs'),[n]=f.readdirSync(i),r=(f.readFileSync(i+'/'+n)+'').split`\n`,k=s=>s.split`\t`[1].replace(/\d+/g,m=>m.padStart(99,0));r.pop(),r.sort((a,b)=>(x=k(a))<(y=k(b))?-1:x>y),f.writeFileSync(o+'/'+n.slice(0,-2)+'out',r.join`\n`+'\n')
